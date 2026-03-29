@@ -1,0 +1,1241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WOLF LABS | The Master's Riddles (B1)</title>
+    
+    <!-- Epic & Academic Typography -->
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;800;900&family=Inter:wght@300;400;600;700;800&family=Fira+Code:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        /* --- WOLF FAITH ENGINE: DIVINE EDITION (GOLD & BLACK) --- */
+        :root {
+            --bg: #030303;
+            --surface: rgba(15, 15, 15, 0.85);
+            --surface-hover: rgba(212, 175, 55, 0.1);
+            --border: rgba(212, 175, 55, 0.3);
+            --accent: #D4AF37; /* Royal Gold */
+            --accent-dim: rgba(212, 175, 55, 0.15);
+            --accent-glow: rgba(212, 175, 55, 0.4);
+            --correct: #1DB954;
+            --incorrect: #E50914; 
+            --text-main: #FFFFFF;
+            --text-dim: #A1A1AA;
+            --font-display: 'Cinzel', serif;
+            --font-body: 'Inter', sans-serif;
+            --font-code: 'Fira Code', monospace;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            background: linear-gradient(to top, rgba(5,5,5,1) 5%, rgba(5,5,5,0.7) 100%), 
+                        url('https://images.unsplash.com/photo-1544390505-188bbfb22998?q=80&w=2000&auto=format&fit=crop') no-repeat center center fixed;
+            background-size: cover;
+            color: var(--text-main);
+            font-family: var(--font-body);
+            line-height: 1.6;
+            overflow-x: hidden;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+
+        /* --- AMBIENT ORBS --- */
+        .ambient-orbs { position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; z-index: 0; overflow: hidden; pointer-events: none; }
+        .orb { position: absolute; border-radius: 50%; filter: blur(120px); opacity: 0.2; animation: floatOrb 25s infinite alternate ease-in-out; }
+        .orb-1 { width: 500px; height: 500px; background: var(--accent); top: -10%; left: -10%; }
+        .orb-2 { width: 600px; height: 600px; background: #333; bottom: -20%; right: -10%; animation-delay: -5s; }
+
+        @keyframes floatOrb { 0% { transform: translate(0, 0) scale(1); } 100% { transform: translate(50px, 50px) scale(1.1); } }
+
+        /* --- HEADER --- */
+        .header {
+            position: fixed; top: 0; left: 0; right: 0; height: 80px; padding: 0 40px;
+            display: flex; align-items: center; justify-content: space-between; z-index: 100;
+            background: rgba(0,0,0,0.85); backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--border);
+        }
+        .logo { font-family: var(--font-display); font-weight: 900; font-size: 1.2rem; letter-spacing: 3px; color: #fff; }
+        .logo span { color: var(--accent); }
+
+        .progress-container { position: absolute; bottom: -1px; left: 0; right: 0; height: 3px; background: rgba(255,255,255,0.05); }
+        .progress-bar { height: 100%; background: var(--accent); width: 0%; transition: width 0.4s ease; box-shadow: 0 0 15px var(--accent-glow); }
+
+        /* --- CONTROLS --- */
+        .controls { display: flex; gap: 15px; }
+        .icon-btn { background: rgba(255,255,255,0.05); border: 1px solid var(--border); color: var(--accent); width: 45px; height: 45px; border-radius: 8px; cursor: pointer; display: flex; align-items: center; justify-content: center; transition: all 0.3s; backdrop-filter: blur(10px); font-size: 1.2rem;}
+        .icon-btn:hover { background: var(--accent); color: #000; transform: scale(1.1); border-color: var(--accent);}
+
+        /* --- MAIN LAYOUT --- */
+        main {
+            flex: 1; width: 100%; max-width: 1100px; margin: 0 auto;
+            padding-top: 100px; padding-bottom: 150px;
+            display: flex; align-items: center; justify-content: center;
+            position: relative; z-index: 10;
+        }
+        
+        .step {
+            position: absolute; width: 100%; opacity: 0; pointer-events: none; transform: scale(0.96);
+            transition: all 0.6s cubic-bezier(0.25, 0.8, 0.25, 1); visibility: hidden;
+            max-height: 80vh; overflow-y: auto; padding: 20px;
+            scrollbar-width: thin; scrollbar-color: var(--accent) transparent;
+        }
+        .step::-webkit-scrollbar { width: 4px; }
+        .step::-webkit-scrollbar-thumb { background: var(--accent); border-radius: 10px; }
+        .step.active { opacity: 1; pointer-events: auto; transform: scale(1); visibility: visible; position: relative; }
+
+        /* --- GLASSMORPHISM PANELS --- */
+        .glass-panel {
+            background: linear-gradient(135deg, rgba(15,15,15,0.85) 0%, rgba(5,5,5,0.95) 100%);
+            backdrop-filter: blur(30px); -webkit-backdrop-filter: blur(30px);
+            border: 1px solid var(--border); border-radius: 24px;
+            box-shadow: 0 30px 60px rgba(0, 0, 0, 0.8), inset 0 1px 1px rgba(212, 175, 55, 0.15);
+            padding: 50px; position: relative; z-index: 10; width: 100%;
+        }
+
+        .dual-panel { display: flex; gap: 50px; align-items: center; width: 100%; }
+        .dual-panel > * { flex: 1; }
+        @media (max-width: 850px) { .dual-panel { flex-direction: column; gap: 30px; } }
+
+        /* --- TYPOGRAPHY & BUTTONS --- */
+        h1, h2, h3 { font-family: var(--font-display); letter-spacing: 1px; text-shadow: 0 10px 30px rgba(0,0,0,0.8); margin-bottom: 20px;}
+        h1 { font-size: 4.5rem; line-height: 1.1; color: #fff; }
+        h2 { font-size: 2.2rem; color: var(--accent); display: flex; align-items: center; gap: 15px;}
+        p { font-size: 1.2rem; color: var(--text-dim); margin-bottom: 20px; line-height: 1.7;}
+
+        .code-tag { font-family: var(--font-body); font-weight: 800; color: var(--accent); font-size: 0.85rem; background: rgba(212, 175, 55, 0.1); padding: 4px 12px; border-radius: 4px; letter-spacing: 2px; border: 1px solid rgba(212, 175, 55, 0.2); text-transform: uppercase; display: inline-block; margin-bottom: 15px;}
+
+        .btn {
+            padding: 16px 40px; border: none; border-radius: 8px; font-family: var(--font-display);
+            font-size: 1.1rem; font-weight: 800; letter-spacing: 2px; text-transform: uppercase;
+            cursor: pointer; transition: all 0.3s; display: inline-flex; align-items: center; gap: 10px;
+            background: #fff; color: #000; box-shadow: 0 10px 20px rgba(0,0,0,0.3);
+        }
+        .btn-accent { background: var(--accent); color: #000; box-shadow: 0 10px 30px var(--accent-glow); }
+        .btn:hover { transform: translateY(-3px) scale(1.02); }
+        .btn:disabled { opacity: 0.3; pointer-events: none; }
+
+        /* --- SPEAKING HUB --- */
+        .speaking-hub { margin-top: 40px; padding: 35px; background: rgba(212, 175, 55, 0.05); border-radius: 16px; border: 1px solid var(--accent-glow); position: relative; }
+        .speaking-hub::before { content: '🎙️ SPEAKING HUB'; position: absolute; top: -14px; left: 30px; background: var(--accent); color: #000; font-family: var(--font-body); font-size: 0.75rem; font-weight: 900; padding: 6px 16px; border-radius: 4px; letter-spacing: 2px; box-shadow: 0 0 15px var(--accent-glow); }
+        .speaking-hub p { color: #fff; font-weight: 600; font-size: 1.3rem; margin-bottom: 15px; }
+        
+        .speaking-starters-container { display: flex; flex-wrap: wrap; gap: 12px; }
+        .speaking-starter { background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.1); color: #fff; padding: 10px 20px; border-radius: 500px; font-size: 1rem; font-weight: 600; cursor: pointer; transition: all 0.3s; }
+        .speaking-starter:hover, .speaking-starter.active { background: var(--accent); color: #000; border-color: var(--accent); transform: scale(1.05); }
+
+        /* --- INTERACTIVE MODULES --- */
+        .choice-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 20px; margin-top: 20px; }
+        .choice-card { padding: 30px; text-align: center; cursor: pointer; background: rgba(255,255,255,0.03); border-radius: 16px; transition: all 0.3s; border: 1px solid rgba(255,255,255,0.1); }
+        .choice-card:hover { background: rgba(212, 175, 55, 0.08); border-color: var(--accent); transform: translateY(-5px); box-shadow: 0 15px 30px rgba(212,175,55,0.2);}
+        .choice-card h3 { font-family: var(--font-display); font-size: 1.4rem; margin-bottom: 10px; color: #fff;}
+        .choice-card i { font-size: 2.8rem; color: var(--accent); display: block; margin-bottom: 15px; transition: 0.3s;}
+        .choice-card:hover i { transform: scale(1.1); }
+
+        .list-grid { display: grid; grid-template-columns: 1fr; gap: 12px; }
+        .list-item { padding: 20px 30px; background: rgba(255,255,255,0.03); border-radius: 12px; cursor: pointer; display: flex; justify-content: space-between; align-items: center; font-weight: 600; border: 1px solid rgba(255,255,255,0.05); transition: all 0.3s; color: #fff; }
+        .list-item:hover { background: rgba(212, 175, 55, 0.08); border-color: var(--accent); transform: translateX(10px); }
+
+        .vocab-word { color: var(--accent); font-weight: 800; cursor: pointer; border-bottom: 2px dashed var(--accent); padding-bottom: 2px; transition: 0.3s;}
+        .vocab-word:hover { color: #fff; border-color: #fff; text-shadow: 0 0 10px var(--accent-glow);}
+
+        .highlight-zone { padding: 35px; background: rgba(255,255,255,0.02); border-radius: 16px; margin-bottom: 20px; border: 1px solid var(--border); text-align: center; font-size: 1.5rem; line-height: 1.8; box-shadow: inset 0 0 20px rgba(0,0,0,0.5);}
+
+        /* Video Wrapper */
+        .video-wrapper { position: relative; aspect-ratio: 16/9; width: 100%; max-width: 900px; margin: 0 auto 30px auto; border-radius: 16px; overflow: hidden; box-shadow: 0 20px 50px rgba(0,0,0,0.8); border: 1px solid var(--border);}
+        .video-wrapper iframe { position: absolute; top: 0; left: 0; width: 100%; height: 100%; }
+
+        /* BUILDERS */
+        .drop-zone { min-height: 120px; border: 2px dashed rgba(255,255,255,0.2); border-radius: 16px; margin-bottom: 30px; display: flex; align-items: center; justify-content: center; padding: 20px; gap: 12px; flex-wrap: wrap; background: rgba(0, 0, 0, 0.3); transition: 0.3s;}
+        .drop-zone.success { border-color: var(--correct); border-style: solid; background: rgba(29, 185, 84, 0.1); box-shadow: inset 0 0 30px rgba(29,185,84,0.15); }
+        .word-bank { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center;}
+        .word-chip { padding: 14px 28px; background: var(--accent); border-radius: 8px; cursor: pointer; user-select: none; transition: all 0.3s; font-weight: 800; border: none; color: #000; font-size: 1.1rem; box-shadow: 0 5px 15px rgba(212, 175, 55, 0.3);}
+        .word-chip:hover { filter: brightness(1.1); transform: translateY(-4px); }
+        .word-chip.used { opacity: 0; pointer-events: none; transform: scale(0.8); }
+
+        /* Error Finder */
+        .error-sentence { font-size: 1.8rem; word-spacing: 5px; line-height: 2; font-weight: 600; text-align: center;}
+        .error-word { display: inline-block; padding: 6px 12px; cursor: pointer; border-radius: 8px; transition: 0.2s; border: 1px solid transparent;}
+        .error-word:hover { background: rgba(255,255,255,0.1); border-color: rgba(212, 175, 55, 0.4);}
+
+        /* CHAT */
+        .chat-container { display: flex; flex-direction: column; gap: 20px; margin-top: 20px;}
+        .msg { padding: 18px 25px; border-radius: 12px; max-width: 85%; font-size: 1.1rem; line-height: 1.5; text-align: left; position: relative;}
+        .msg.friend { background: rgba(255,255,255,0.05); align-self: flex-start; border-bottom-left-radius: 4px; color: #fff; border: 1px solid rgba(255,255,255,0.1); }
+        .msg.you { background: var(--accent); color: #000; align-self: flex-end; border-bottom-right-radius: 4px; display: none; font-weight: 700; box-shadow: 0 5px 15px var(--accent-glow);}
+        .chat-option { padding: 18px; background: rgba(255,255,255,0.05); border-radius: 8px; cursor: pointer; text-align: left; color: #fff; font-weight: 600; border: 1px solid rgba(255,255,255,0.15); transition: 0.3s;}
+        .chat-option:hover { background: rgba(212, 175, 55, 0.1); border-color: var(--accent); transform: translateX(5px);}
+
+        /* Toggle Rows */
+        .toggle-row { display: flex; justify-content: space-between; align-items: center; padding: 25px; margin-bottom: 15px; background: rgba(255,255,255,0.03); border-radius: 12px; font-weight: 600; font-size: 1.2rem; border: 1px solid rgba(255,255,255,0.05); transition: all 0.3s; color: #fff;}
+        .toggle-btn { background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.2); color: #fff; padding: 12px 30px; border-radius: 8px; cursor: pointer; font-weight: 800; transition: 0.3s;}
+        .toggle-btn:hover { background: rgba(212, 175, 55, 0.15); }
+        .toggle-btn.correct { background: var(--correct); color: #000; border-color: var(--correct); }
+        .toggle-btn.incorrect { background: var(--incorrect); color: #fff; border-color: var(--incorrect); }
+
+        /* The Arena */
+        .arena-grid { display: flex; gap: 30px; justify-content: center; flex-wrap: wrap;}
+        .arena-card { width: 250px; height: 350px; perspective: 1000px; cursor: pointer; }
+        .card-inner { width: 100%; height: 100%; transition: transform 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275); transform-style: preserve-3d; position: relative; }
+        .arena-card.flipped .card-inner { transform: rotateY(180deg); }
+        .card-front, .card-back { position: absolute; width: 100%; height: 100%; backface-visibility: hidden; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 25px; text-align: center; border-radius: 16px; border: 1px solid var(--border); box-shadow: 0 10px 30px rgba(0,0,0,0.5);}
+        .card-front { background: rgba(255,255,255,0.05); font-size: 4rem; color: var(--accent); }
+        .card-back { background: var(--accent); transform: rotateY(180deg); color: #000; overflow-y: auto;}
+        .card-back h3 { color: #000; font-weight: 800; font-family: var(--font-display); font-size: 1.8rem; margin-bottom: 10px;}
+
+        /* --- SPOTIFY STYLE VOCAB PANEL (SACRED LEXICON) --- */
+        .vocab-panel {
+            position: fixed; top: 0; right: -450px; width: 400px; height: 100vh;
+            background: #0a0a0a; border-left: 1px solid rgba(255,255,255,0.1);
+            z-index: 200; padding: 40px 30px; box-shadow: -10px 0 40px rgba(0,0,0,0.8);
+            transition: right 0.4s cubic-bezier(0.3, 0, 0, 1);
+            display: flex; flex-direction: column; overflow-y: auto;
+        }
+        .vocab-panel.open { right: 0; }
+        
+        .vocab-close {
+            position: absolute; top: 20px; right: 20px;
+            background: rgba(255,255,255,0.05); border: none; color: #B3B3B3;
+            width: 36px; height: 36px; border-radius: 50%; cursor: pointer;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 1.2rem; transition: 0.2s;
+        }
+        .vocab-close:hover { background: rgba(229, 9, 20, 0.2); color: #fff; transform: scale(1.05); }
+
+        /* --- HEADERS & FOOTERS --- */
+        .nav-bar {
+            position: fixed; bottom: 0; left: 0; right: 0; height: 100px;
+            background: rgba(10, 10, 10, 0.95); border-top: 1px solid rgba(255,255,255,0.05);
+            display: flex; align-items: center; justify-content: space-between; padding: 0 50px; z-index: 90;
+        }
+
+        .whiteboard-panel { position: fixed; bottom: 100px; right: 20px; width: 400px; height: 500px; background: rgba(10,10,10,0.95); border: 1px solid rgba(255,255,255,0.1); border-radius: 12px 12px 0 0; z-index: 101; transform: translateY(120%); display: flex; flex-direction: column; transition: 0.4s cubic-bezier(0.3, 0, 0, 1); box-shadow: 0 -10px 40px rgba(0,0,0,0.5);}
+        .whiteboard-panel.open { transform: translateY(0); }
+        .wb-header { padding: 18px 20px; border-bottom: 1px solid rgba(255,255,255,0.1); display: flex; justify-content: space-between; font-weight: 700; color: #fff;}
+        .wb-content { flex: 1; padding: 20px; outline: none; color: var(--accent); font-family: monospace; font-size: 1.1rem; resize: none; border: none; background: transparent; }
+
+        @keyframes shake { 0%, 100% { transform: translateX(0); } 25%, 75% { transform: translateX(-5px); } 50% { transform: translateX(5px); } }
+    </style>
+</head>
+<body>
+
+    <div class="ambient-orbs">
+        <div class="orb orb-1"></div>
+        <div class="orb orb-2"></div>
+    </div>
+
+    <header class="header">
+        <div class="logo"><i class="fa-solid fa-hands-praying" style="color:var(--accent); margin-right:8px;"></i> WOLF LABS <span>|</span> SACRED LEARNING</div>
+        <div class="controls">
+            <button class="icon-btn" onclick="toggleWhiteboard()" title="Live Whiteboard"><i class="fa-solid fa-pen-nib"></i></button>
+            <button class="icon-btn" onclick="toggleFullscreen()" title="Fullscreen"><i class="fa-solid fa-expand"></i></button>
+        </div>
+        <div class="progress-container"><div class="progress-bar" id="progressBar"></div></div>
+    </header>
+
+    <main id="main-container">
+        <!-- STEPS INJECTED VIA JS -->
+    </main>
+
+    <nav class="nav-bar">
+        <button class="btn" style="background: transparent; color: #fff; padding: 16px 0;" id="prevBtn" onclick="prevStep()" disabled><i class="fa-solid fa-arrow-left"></i> BACK</button>
+        <div style="font-weight: 700; font-size: 0.9rem; color: var(--text-dim); letter-spacing: 2px;" id="step-counter">SCENE 1 / 31</div>
+        <button class="btn btn-accent" id="nextBtn" onclick="nextStep()">NEXT SCENE <i class="fa-solid fa-arrow-right"></i></button>
+    </nav>
+
+    <!-- PREMIUM VOCAB PANEL (SACRED LEXICON) -->
+    <aside class="vocab-panel" id="vocabPanel">
+        <button class="vocab-close" onclick="closeVocab()">✕</button>
+        <div id="asideContent">
+            <!-- Content will be injected here via openVocab() -->
+        </div>
+    </aside>
+
+    <!-- WHITEBOARD -->
+    <aside class="whiteboard-panel" id="whiteboardPanel">
+        <div class="wb-header">
+            <span>📝 Live Whiteboard</span>
+            <button class="icon-btn" style="width: 24px; height: 24px; border: none; color: #fff;" onclick="toggleWhiteboard()">✕</button>
+        </div>
+        <textarea class="wb-content" placeholder="Teacher: Type live corrections, grammar notes, or vocabulary here..."></textarea>
+    </aside>
+
+    <script>
+        // --- 1. VOCABULARY DATA SYSTEM (B1 LEVEL) ---
+        const vocabDict = {
+            'parable': { def: 'A simple story used to illustrate a moral or spiritual lesson.', ex: 'Jesus often taught using a parable.', speak: 'Do you enjoy learning through stories or direct facts?' },
+            'provoke': { def: 'To cause a reaction, especially a thought or feeling.', ex: 'He told stories to provoke the imagination.', speak: 'What kind of movies provoke your imagination?' },
+            'abstract': { def: 'Existing in thought or as an idea but not having a physical or concrete existence.', ex: 'Love and faith are abstract concepts.', speak: 'Is it hard for you to understand abstract ideas?' },
+            'mission': { def: 'An important assignment or purpose one is given to do.', ex: 'His mission was to announce the Kingdom of God.', speak: 'What do you consider your personal mission in life right now?' },
+            'kingdom': { def: 'The spiritual reign or authority of God.', ex: 'The arrival of the Kingdom didn\'t fit their expectations.', speak: 'What does the word "Kingdom" mean to you?' },
+            'revolt': { def: 'To take violent action against an established government or ruler.', ex: 'The people wanted to revolt against the empire.', speak: 'Can you think of a famous revolt in history?' },
+            'expectations': { def: 'A strong belief that something will happen or be the case.', ex: 'The arrival of the Kingdom didn\'t fit their expectations.', speak: 'When was a time reality didn\'t fit your expectations?' },
+            'irrelevant': { def: 'Not connected with or relevant to something.', ex: 'Money and status are irrelevant to God.', speak: 'What is something that society values, but you think is irrelevant?' },
+            'mercy': { def: 'Compassion or forgiveness shown towards someone.', ex: 'He offers his generous mercy to everybody.', speak: 'Why is it difficult for humans to show mercy sometimes?' },
+            'criticize': { def: 'To indicate the faults of someone or something.', ex: 'The prophets used stories to criticize the leaders.', speak: 'How do you react when someone criticizes your work?' },
+            'landowner': { def: 'A person who owns land, especially a large amount of land.', ex: 'The landowner built a wonderful vineyard.', speak: 'If you were a wealthy landowner, what would you grow?' },
+            'vineyard': { def: 'A plantation of grapevines, typically producing grapes used in winemaking.', ex: 'He expects the vineyard to produce fruit.', speak: 'Have you ever visited a vineyard or a farm?' },
+            'cloak': { def: 'To hide, cover, or disguise something.', ex: 'Why cloak the message in parables?', speak: 'Do you ever try to cloak your true feelings?' },
+            'riddle': { def: 'A question or statement intentionally phrased to require ingenuity in ascertaining its answer.', ex: 'Through riddles, he could make bold claims.', speak: 'Are you good at solving riddles?' },
+            'open-minded': { def: 'Willing to consider new ideas; unprejudiced.', ex: 'He revealed truth to people who were open-minded.', speak: 'Do you consider yourself an open-minded person?' },
+            'conceal': { def: 'To keep from sight; hide.', ex: 'The parables would also conceal his message.', speak: 'What is something people often try to conceal?' },
+            'coercion': { def: 'The practice of persuading someone to do something by using force or threats.', ex: 'He rules not through coercion, but through love.', speak: 'Is coercion ever an effective way to lead people?' }
+        };
+
+        const verseDict = {
+            'secret': { title: 'The Secret', synonym: 'B1 Meaning: The Mystery', desc: 'Something hidden that is now being revealed to those who listen.', icon: 'fa-key' },
+            'kingdom': { title: 'The Kingdom', synonym: 'B1 Meaning: The Reign', desc: 'God\'s rule and authority arriving on Earth.', icon: 'fa-crown' },
+            'outside': { title: 'Those Outside', synonym: 'B1 Meaning: The Closed-minded', desc: 'People who hear the words but do not want to understand the truth.', icon: 'fa-door-closed' },
+            'parables': { title: 'Parables', synonym: 'B1 Meaning: The Metaphors', desc: 'Stories used to both reveal truth to seekers and hide it from the proud.', icon: 'fa-book-open' }
+        };
+
+        // --- 2. DATA STRUCTURE FOR 31 STEPS (100% ENGLISH) ---
+        const stepsData = [
+            // 0: GUIDE
+            `<div class="glass-panel">
+                <h2>👨‍🏫 Teacher Guide: Sacred Learning</h2>
+                <div style="border-left: 4px solid var(--accent); padding-left: 20px; margin: 20px 0;">
+                    <p><strong>Topic:</strong> How to Read the Parables of Jesus.</p>
+                    <p><strong>Target Level:</strong> B1 (Intermediate).</p>
+                    <p><strong>Grammar Focus:</strong> Modals of Speculation (must have been, might not see) & Infinitives of Purpose (to provoke, to conceal).</p>
+                    <p><strong>Teacher Note:</strong> This lesson explores deep metaphors. Encourage the student to speculate and explain abstract concepts in English.</p>
+                </div>
+                <button class="btn btn-accent" style="margin-top:10px;" onclick="this.style.display='none'; unlockPrompt('p0')">Initialize Experience</button>
+                <div class="speaking-hub" id="p0" style="display:none;"><p>Teacher, welcome the student. Ask: "Do you enjoy learning life lessons through stories or through direct facts?"</p></div>
+            </div>`,
+            
+            // 1: HERO
+            `<div class="glass-panel" style="text-align: center; background: transparent; border: none; box-shadow: none; padding: 0;">
+                <div class="dual-panel" style="align-items: center;">
+                    <div style="flex: 1.2;">
+                        <span class="code-tag">B1 INTERMEDIATE | THE PARABLES</span>
+                        <h1 style="font-size: 4.5rem; margin-top: 10px;">The Master's<br>Riddles</h1>
+                        <p style="font-size: 1.3rem;">Discover why Jesus taught in mysterious stories, while mastering intermediate grammar and vocabulary.</p>
+                        <button class="btn btn-accent" style="margin-top: 30px;" onclick="this.style.display='none'; unlockPrompt('p1')"><i class="fa-solid fa-play"></i> Enter the Lesson</button>
+                    </div>
+                    <div style="flex: 0.8;">
+                        <div style="background: rgba(255,255,255,0.02); padding: 50px; border-radius: 24px; border: 1px solid var(--border); text-align: center; backdrop-filter: blur(10px);">
+                            <i class="fa-solid fa-scroll" style="font-size: 4rem; color: var(--accent); margin-bottom: 20px;"></i>
+                            <h3 style="color: #fff; font-size: 2rem; font-family: var(--font-display);">A Sacred Experience</h3>
+                            <p style="font-size: 1.1rem; margin:0; color: var(--text-dim);">Focus: Speculation & Purpose</p>
+                        </div>
+                        <div class="speaking-hub" id="p1" style="display:none; margin-top: 20px;">
+                            <p>Are you ready to dive deep into the meaning behind the stories?</p>
+                        </div>
+                    </div>
+                </div>
+            </div>`,
+
+            // 2: VIBE CHECK
+            `<div class="glass-panel" style="text-align: center;">
+                <h2><i class="fa-solid fa-book-open-reader"></i> Storytelling Preferences</h2>
+                <p style="font-size: 1.2rem; margin-bottom: 30px;">How do you prefer to receive a difficult truth?</p>
+                <div class="choice-grid">
+                    <div class="choice-card" onclick="selectCard(this, '.choice-grid'); unlockPrompt('p2')">
+                        <i class="fa-solid fa-bolt"></i>
+                        <h3>Direct Facts</h3>
+                        <p style="font-size: 0.9rem; color: var(--text-dim);">Tell me clearly and directly, even if it hurts.</p>
+                    </div>
+                    <div class="choice-card" onclick="selectCard(this, '.choice-grid'); unlockPrompt('p2')">
+                        <i class="fa-solid fa-mask"></i>
+                        <h3>Through a Story</h3>
+                        <p style="font-size: 0.9rem; color: var(--text-dim);">Let me discover the truth slowly through a metaphor.</p>
+                    </div>
+                </div>
+                <div class="speaking-hub" id="p2" style="display:none; text-align:left;">
+                    <p>Explain your choice. Why is that method better for you?</p>
+                    <div class="speaking-starters-container">
+                        <span class="speaking-starter" onclick="this.classList.toggle('active')">I prefer direct facts because...</span>
+                        <span class="speaking-starter" onclick="this.classList.toggle('active')">A story is better because...</span>
+                    </div>
+                </div>
+            </div>`,
+
+            // 3: VOCABULARY DECRYPTION
+            `<div class="glass-panel">
+                <h2><i class="fa-solid fa-book-bible"></i> Sacred Vocabulary</h2>
+                <p>Click the highlighted words to open the Dictionary.</p>
+                <div class="highlight-zone" style="font-size: 1.4rem; line-height: 1.8;">
+                    Jesus was a master teacher. He used <span class="vocab-word" onclick="openVocab('parable', 'p3')">parable</span>s not to teach <span class="vocab-word" onclick="openVocab('abstract', 'p3')">abstract</span> ideas, but to talk about his <span class="vocab-word" onclick="openVocab('mission', 'p3')">mission</span>.<br><br>
+                    His goal was to <span class="vocab-word" onclick="openVocab('provoke', 'p3')">provoke</span> the imagination and reveal the <span class="vocab-word" onclick="openVocab('kingdom', 'p3')">kingdom</span>.
+                </div>
+                <div class="speaking-hub" id="p3" style="display:none;">
+                    <p>What is a story or movie that provoked your imagination recently?</p>
+                </div>
+            </div>`,
+
+            // 4: BIBLE STUDY (VERSE ANALYSIS)
+            `<div style="text-align: center; width: 100%;">
+                <span class="code-tag">MARK 4:11</span>
+                <h1 style="margin-bottom: 20px;">The Secret</h1>
+                <p>Read the sacred text. Click the golden words to analyze them.</p>
+                <div class="highlight-zone" style="font-family: var(--font-display); font-size: 2.2rem; line-height: 1.6; color: #fff; text-shadow: 0 5px 15px rgba(0,0,0,0.8); border-color: var(--accent);">
+                    "To you has been given the <span class="vocab-word" style="border-bottom: 3px dashed var(--accent); font-weight: 900;" onclick="analyzeVerse(this, 'secret')">secret</span> of the <span class="vocab-word" style="border-bottom: 3px dashed var(--accent); font-weight: 900;" onclick="analyzeVerse(this, 'kingdom')">kingdom</span> of God, but for those <span class="vocab-word" style="border-bottom: 3px dashed var(--accent); font-weight: 900;" onclick="analyzeVerse(this, 'outside')">outside</span> everything is in <span class="vocab-word" style="border-bottom: 3px dashed var(--accent); font-weight: 900;" onclick="analyzeVerse(this, 'parables')">parables</span>."
+                </div>
+                <div class="glass-panel" id="versePanel" style="display:none; padding: 30px; margin-bottom: 20px; border-color: var(--accent); background: rgba(212, 175, 55, 0.1);">
+                    <!-- Content injected via JS -->
+                </div>
+                <div class="speaking-hub" id="p4" style="display:none; text-align:left;">
+                    <p>Why do you think some people are considered "outside"? What makes a person closed to the truth?</p>
+                </div>
+            </div>`,
+
+            // 5: PRE-VIDEO PREDICTION
+            `<div style="text-align: center;">
+                <h2><i class="fa-solid fa-eye"></i> Pre-Video Prediction</h2>
+                <div class="highlight-zone" style="font-size: 1.5rem; padding: 40px; border-color: var(--accent);">
+                    If Jesus wanted everyone to understand his message, why did he use riddles and stories instead of being 100% clear?
+                </div>
+                <button class="btn btn-accent" style="margin-top: 20px;" onclick="this.style.display='none'; unlockPrompt('p5')">Make a guess</button>
+                <div class="speaking-hub" id="p5" style="display:none; text-align:left;">
+                    <p>Share your theory. Does a story force you to think harder?</p>
+                </div>
+            </div>`,
+
+            // 6: VIDEO IMMERSION
+            `<div style="width: 100%; text-align: center;">
+                <h2 style="font-size: 3rem;"><i class="fa-solid fa-film"></i> Video Immersion</h2>
+                <p style="font-size: 1.2rem; margin-bottom: 20px;">Watch and listen carefully to the BibleProject breakdown.</p>
+                <div class="video-wrapper">
+                    <iframe src="https://www.youtube.com/embed/XX-aAg4_U2Q?rel=0&modestbranding=1" frameborder="0" allowfullscreen></iframe>
+                </div>
+                <button class="btn btn-accent" style="margin-top: 20px;" onclick="this.style.display='none'; unlockPrompt('p6')"><i class="fa-solid fa-check"></i> I Watched It</button>
+                <div class="speaking-hub" id="p6" style="display:none; text-align: left; max-width: 800px; margin: 30px auto 0 auto;">
+                    <p>What was the "ultimate surprise" that Jesus was preparing his followers for?</p>
+                </div>
+            </div>`,
+
+            // 7: COMPREHENSION CHECK
+            `<div>
+                <h2><i class="fa-solid fa-list-check"></i> Comprehension Check</h2>
+                <p>Based on the video, answer True or False.</p>
+                <div class="glass-panel" style="padding: 30px;">
+                    <div class="toggle-row">
+                        <span>1. Jesus used parables to teach abstract moral ideals, just like other philosophers.</span>
+                        <div style="display:flex; gap: 10px;">
+                            <button class="toggle-btn" onclick="checkTrueFalse(this, false, 'p7')">True</button>
+                            <button class="toggle-btn" onclick="checkTrueFalse(this, true, 'p7')">False</button>
+                        </div>
+                    </div>
+                    <div class="toggle-row">
+                        <span>2. Many Israelites expected God's Kingdom to arrive through a violent revolt against Rome.</span>
+                        <div style="display:flex; gap: 10px;">
+                            <button class="toggle-btn" onclick="checkTrueFalse(this, true, 'p7')">True</button>
+                            <button class="toggle-btn" onclick="checkTrueFalse(this, false, 'p7')">False</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="speaking-hub" id="p7" style="display:none;">
+                    <p>Correct statement 1 aloud. What were his parables actually about? (Hint: Himself and his mission).</p>
+                </div>
+            </div>`,
+
+            // 8: DEEP DIVE: THE KINGDOM
+            `<div class="glass-panel">
+                <h2><i class="fa-solid fa-crown"></i> The Kingdom Expectation</h2>
+                <p>Click the highlighted words to understand the historical context.</p>
+                <div class="highlight-zone" style="font-size: 1.4rem;">
+                    The Israelites wanted to <span class="vocab-word" onclick="openVocab('revolt', 'p8')">revolt</span> against Rome. They thought the Kingdom meant freedom and power.<br><br>
+                    But Jesus was a poor, traveling prophet. This did not fit their <span class="vocab-word" onclick="openVocab('expectations', 'p8')">expectations</span>.
+                </div>
+                <div class="speaking-hub" id="p8" style="display:none;">
+                    <p>Why is it hard for people to accept something that doesn't fit their expectations?</p>
+                </div>
+            </div>`,
+
+            // 9: GRAMMAR LAB: PURPOSE INFINITIVES
+            `<div class="glass-panel" style="width: 100%;">
+                <h2 style="text-align:center;"><i class="fa-solid fa-gears"></i> Grammar Engine: Infinitives of Purpose</h2>
+                <p style="text-align:center; font-size:1.2rem;">When we want to explain <strong>WHY</strong> someone did something, we use <strong>"to" + base verb</strong>.</p>
+                <div class="dual-panel" style="margin-top: 40px;">
+                    <div style="background: rgba(255,255,255,0.03); padding: 40px; border-radius: 20px; border: 1px solid var(--border);">
+                        <h3 style="color:var(--incorrect); font-size:1.5rem;"><i class="fa-solid fa-xmark"></i> WRONG FORMS</h3>
+                        <p style="font-size: 1.2rem; color:#fff; margin-top: 15px;">He used stories <i>for provoke</i> imagination.</p>
+                        <p style="font-size: 1.2rem; color:#fff; margin-top: 5px;">He used stories <i>for to provoke</i> imagination.</p>
+                    </div>
+                    <div style="background: rgba(212, 175, 55, 0.05); padding: 40px; border-radius: 20px; border: 1px solid var(--accent);">
+                        <h3 style="color:var(--accent); font-size:1.5rem;"><i class="fa-solid fa-check"></i> CORRECT FORM</h3>
+                        <p style="font-size: 1.5rem; font-weight:800; color:var(--accent); margin-top: 15px;">He used stories <b>to provoke</b> imagination.</p>
+                    </div>
+                </div>
+                <div style="text-align:center; margin-top: 40px;">
+                    <button class="btn btn-accent" onclick="this.style.display='none'; unlockPrompt('p9')">I Understand</button>
+                </div>
+                <div class="speaking-hub" id="p9" style="display:none;">
+                    <p>Complete the sentence: "I am studying English <b>to</b>..."</p>
+                </div>
+            </div>`,
+
+            // 10: SYNTAX BUILDER 1
+            `<div class="glass-panel" style="text-align:center;">
+                <h2><i class="fa-solid fa-hammer"></i> Syntax Builder</h2>
+                <p style="font-size: 1.3rem; margin-bottom: 30px;">Build the sentence explaining his purpose.</p>
+                <div class="drop-zone" id="dz1"></div>
+                <div class="word-bank">
+                    <div class="word-chip" onclick='moveWord(this, "dz1", ["He", "told", "parables", "to", "provoke", "imagination"], "p10")'>to</div>
+                    <div class="word-chip" onclick='moveWord(this, "dz1", ["He", "told", "parables", "to", "provoke", "imagination"], "p10")'>imagination</div>
+                    <div class="word-chip" onclick='moveWord(this, "dz1", ["He", "told", "parables", "to", "provoke", "imagination"], "p10")'>He</div>
+                    <div class="word-chip" onclick='moveWord(this, "dz1", ["He", "told", "parables", "to", "provoke", "imagination"], "p10")'>parables</div>
+                    <div class="word-chip" onclick='moveWord(this, "dz1", ["He", "told", "parables", "to", "provoke", "imagination"], "p10")'>provoke</div>
+                    <div class="word-chip" onclick='moveWord(this, "dz1", ["He", "told", "parables", "to", "provoke", "imagination"], "p10")'>told</div>
+                </div>
+                <div class="speaking-hub" id="p10" style="display:none; text-align:left;">
+                    <p>Read the sentence aloud. Why does imagination matter in faith?</p>
+                </div>
+            </div>`,
+
+            // 11: THE UPSIDE-DOWN KINGDOM
+            `<div class="glass-panel">
+                <h2><i class="fa-solid fa-arrow-down-up-across-line"></i> The Upside-Down Kingdom</h2>
+                <p>Jesus taught that the values of God's Kingdom are reversed.</p>
+                <div class="highlight-zone">
+                    Money and status are <span class="vocab-word" onclick="openVocab('irrelevant', 'p11')">irrelevant</span> to God, who offers his generous <span class="vocab-word" onclick="openVocab('mercy', 'p11')">mercy</span> to everybody, especially the poor.
+                </div>
+                <div class="speaking-hub" id="p11" style="display:none;">
+                    <p>In our society, who are usually considered the "most important" people? How is God's view different?</p>
+                </div>
+            </div>`,
+
+            // 12: ERROR DETECTION (INFINITIVES)
+            `<div class="glass-panel" style="text-align:center;">
+                <h2><i class="fa-solid fa-bug"></i> Error Detection</h2>
+                <p>Find the grammar mistake regarding purpose. Click the wrong word.</p>
+                <div class="highlight-zone">
+                    <div class="error-sentence">
+                        <span class="error-word" onclick="genericCorrect(this, false)">He</span>
+                        <span class="error-word" onclick="genericCorrect(this, false)">used</span>
+                        <span class="error-word" onclick="genericCorrect(this, false)">stories</span>
+                        <span class="error-word" onclick="genericCorrect(this, true, 'p12')">for</span>
+                        <span class="error-word" onclick="genericCorrect(this, false)">teach</span>
+                        <span class="error-word" onclick="genericCorrect(this, false)">new</span>
+                        <span class="error-word" onclick="genericCorrect(this, false)">perspectives.</span>
+                    </div>
+                </div>
+                <div class="speaking-hub" id="p12" style="display:none; text-align:left;">
+                    <p>Correct! We don't use "for + verb" to show purpose. We use "to + verb". Say the correct sentence.</p>
+                </div>
+            </div>`,
+
+            // 13: GRAMMAR LAB 2: MODALS OF SPECULATION
+            `<div class="glass-panel" style="width: 100%;">
+                <h2 style="text-align:center;"><i class="fa-solid fa-cloud-question"></i> Grammar Engine: Modals of Speculation</h2>
+                <p style="text-align:center; font-size:1.2rem;">How do we guess or make deductions in English?</p>
+                <div class="dual-panel" style="margin-top: 40px;">
+                    <div style="background: rgba(255,255,255,0.03); padding: 40px; border-radius: 20px; border: 1px solid var(--border);">
+                        <h3 style="color:var(--accent); font-size:1.5rem;">MIGHT (Possibility)</h3>
+                        <p style="font-size: 1.2rem; color:#fff; margin-top: 15px;">"You <b>might not see</b> its influence, but it will change everything."</p>
+                        <p style="font-size: 1rem; color:var(--text-dim); margin-top: 5px;">(It's possible you won't see it).</p>
+                    </div>
+                    <div style="background: rgba(212, 175, 55, 0.05); padding: 40px; border-radius: 20px; border: 1px solid var(--accent);">
+                        <h3 style="color:var(--accent); font-size:1.5rem;">MUST HAVE (Past Certainty)</h3>
+                        <p style="font-size: 1.2rem; font-weight:800; color:var(--accent); margin-top: 15px;">"It <b>must have been</b> some amazing pearl."</p>
+                        <p style="font-size: 1rem; color:var(--text-dim); margin-top: 5px;">(I am 99% sure it was amazing in the past).</p>
+                    </div>
+                </div>
+                <div style="text-align:center; margin-top: 40px;">
+                    <button class="btn btn-accent" onclick="this.style.display='none'; unlockPrompt('p13')">I Understand</button>
+                </div>
+                <div class="speaking-hub" id="p13" style="display:none;">
+                    <p>Imagine your friend bought a car and sold everything they owned to pay for it. Speculate using "It must have been..."</p>
+                </div>
+            </div>`,
+
+            // 14: SYNTAX BUILDER 2
+            `<div class="glass-panel" style="text-align:center;">
+                <h2><i class="fa-solid fa-hammer"></i> Syntax Builder</h2>
+                <p style="font-size: 1.3rem; margin-bottom: 30px;">Build the speculation about the pearl from the video.</p>
+                <div class="drop-zone" id="dz2"></div>
+                <div class="word-bank">
+                    <div class="word-chip" onclick='moveWord(this, "dz2", ["It", "must", "have", "been", "an", "amazing", "pearl"], "p14")'>an</div>
+                    <div class="word-chip" onclick='moveWord(this, "dz2", ["It", "must", "have", "been", "an", "amazing", "pearl"], "p14")'>must</div>
+                    <div class="word-chip" onclick='moveWord(this, "dz2", ["It", "must", "have", "been", "an", "amazing", "pearl"], "p14")'>have</div>
+                    <div class="word-chip" onclick='moveWord(this, "dz2", ["It", "must", "have", "been", "an", "amazing", "pearl"], "p14")'>pearl</div>
+                    <div class="word-chip" onclick='moveWord(this, "dz2", ["It", "must", "have", "been", "an", "amazing", "pearl"], "p14")'>amazing</div>
+                    <div class="word-chip" onclick='moveWord(this, "dz2", ["It", "must", "have", "been", "an", "amazing", "pearl"], "p14")'>It</div>
+                    <div class="word-chip" onclick='moveWord(this, "dz2", ["It", "must", "have", "been", "an", "amazing", "pearl"], "p14")'>been</div>
+                </div>
+                <div class="speaking-hub" id="p14" style="display:none; text-align:left;">
+                    <p>Read it aloud. What is the "pearl" a metaphor for?</p>
+                </div>
+            </div>`,
+
+            // 15: LIVE CHAT SCENARIO
+            `<div class="glass-panel">
+                <h2><i class="fa-solid fa-message"></i> Live Chat Scenario</h2>
+                <p>Your friend is confused by a parable.</p>
+                <div class="chat-container">
+                    <div class="msg friend">"I don't understand why Jesus talked about yeast in dough. It's just bread!"</div>
+                    <div class="chat-options" id="chat1">
+                        <div class="chat-option" onclick="handleChat(this, true, 'chat1', 'p15')">You might not see its influence immediately, but it changes everything.</div>
+                        <div class="chat-option" onclick="handleChat(this, false, 'chat1', 'p15')">You must not see its influence immediately, but it changes everything.</div>
+                    </div>
+                </div>
+                <div class="speaking-hub" id="p15" style="display:none;">
+                    <p>Why is "might not" better here than "must not"? (Possibility vs. Prohibition).</p>
+                </div>
+            </div>`,
+
+            // 16: DEEP DIVE: THE VINEYARD
+            `<div class="glass-panel">
+                <h2><i class="fa-solid fa-wine-glass"></i> The Vineyard Warning</h2>
+                <p>Not all parables have happy endings. Jesus used stories to <span class="vocab-word" onclick="openVocab('criticize', 'p16')">criticize</span> the leaders of Israel.</p>
+                <div class="highlight-zone">
+                    A <span class="vocab-word" onclick="openVocab('landowner', 'p16')">landowner</span> built a <span class="vocab-word" onclick="openVocab('vineyard', 'p16')">vineyard</span>. The managers killed his servants and eventually killed his own son.
+                </div>
+                <div class="speaking-hub" id="p16" style="display:none;">
+                    <p>Who does the "Landowner" represent? And who does the "Son" represent in this story?</p>
+                </div>
+            </div>`,
+
+            // 17: VOCAB MATCH PROTOCOL
+            `<div>
+                <h2><i class="fa-solid fa-link"></i> Vocab Match Protocol</h2>
+                <p>Connect the word to its meaning.</p>
+                <div class="choice-grid" id="match-grid">
+                    <div class="choice-card" data-val="1" onclick="handleMatch(this, 'matchS1', 'matchesF1', 3, 'p17')"><h3 style="font-family:var(--font-code);">Abstract</h3></div>
+                    <div class="choice-card" data-val="2" onclick="handleMatch(this, 'matchS1', 'matchesF1', 3, 'p17')"><h3 style="font-family:var(--font-code);">Irrelevant</h3></div>
+                    <div class="choice-card" data-val="3" onclick="handleMatch(this, 'matchS1', 'matchesF1', 3, 'p17')"><h3 style="font-family:var(--font-code);">Coercion</h3></div>
+                    
+                    <div class="choice-card" data-val="3" onclick="handleMatch(this, 'matchS1', 'matchesF1', 3, 'p17')"><p style="margin:0; font-weight:600;">Using force or threats to persuade someone.</p></div>
+                    <div class="choice-card" data-val="1" onclick="handleMatch(this, 'matchS1', 'matchesF1', 3, 'p17')"><p style="margin:0; font-weight:600;">Existing as an idea, not a physical thing.</p></div>
+                    <div class="choice-card" data-val="2" onclick="handleMatch(this, 'matchS1', 'matchesF1', 3, 'p17')"><p style="margin:0; font-weight:600;">Not connected or important to the situation.</p></div>
+                </div>
+                <div class="speaking-hub" id="p17" style="display:none;"><p>Excellent. Now let's explore why Jesus chose to hide his message.</p></div>
+            </div>`,
+
+            // 18: PRIORITY NODE
+            `<div class="glass-panel" style="text-align: center;">
+                <h2><i class="fa-solid fa-mask"></i> The Cloak</h2>
+                <p style="font-size: 1.2rem; margin-bottom: 30px;">Why <span class="vocab-word" onclick="openVocab('cloak', '')">cloak</span> the message in parables? Why not be more clear?</p>
+                
+                <div style="background: rgba(255,255,255,0.03); padding: 30px; border-radius: 16px; border: 1px solid var(--border); display:inline-block; text-align:left;">
+                    <h3 style="color:var(--accent); font-size:1.4rem;">The Dual Purpose</h3>
+                    <ul style="margin-left: 20px; font-size: 1.2rem; color:#fff; line-height:1.8;">
+                        <li>To reveal truth to those who were <span class="vocab-word" onclick="openVocab('open-minded', '')">open-minded</span>.</li>
+                        <li>To <span class="vocab-word" onclick="openVocab('conceal', '')">conceal</span> his message from those who were against him (to buy time).</li>
+                    </ul>
+                </div>
+                <div style="margin-top: 30px;">
+                    <button class="btn btn-accent" onclick="this.style.display='none'; unlockPrompt('p18')">Reflect</button>
+                </div>
+                <div class="speaking-hub" id="p18" style="display:none; text-align:left;">
+                    <p>Through <span class="vocab-word" onclick="openVocab('riddle', '')">riddles</span>, he tested people's hearts. Do you think this was a smart strategy?</p>
+                </div>
+            </div>`,
+
+            // 19: ERROR DETECTION 2
+            `<div class="glass-panel" style="text-align:center;">
+                <h2><i class="fa-solid fa-bug"></i> Error Detection</h2>
+                <p>Find the grammar mistake. Click the wrong word.</p>
+                <div class="highlight-zone">
+                    <div class="error-sentence">
+                        <span class="error-word" onclick="genericCorrect(this, false)">They</span>
+                        <span class="error-word" onclick="genericCorrect(this, false)">might</span>
+                        <span class="error-word" onclick="genericCorrect(this, true, 'p19')">to</span>
+                        <span class="error-word" onclick="genericCorrect(this, false)">understand</span>
+                        <span class="error-word" onclick="genericCorrect(this, false)">the</span>
+                        <span class="error-word" onclick="genericCorrect(this, false)">parable.</span>
+                    </div>
+                </div>
+                <div class="speaking-hub" id="p19" style="display:none; text-align:left;">
+                    <p>Correct! Modals (might, must, can, should) are NEVER followed by "to". Say the correct sentence.</p>
+                </div>
+            </div>`,
+
+            // 20: CHAT SCENARIO 2
+            `<div class="glass-panel">
+                <h2><i class="fa-solid fa-message"></i> Theological Chat</h2>
+                <p>Your friend is studying the Mustard Seed parable.</p>
+                <div class="chat-container">
+                    <div class="msg friend">"A tiny seed grows into a huge tree where birds rest. What does it mean?"</div>
+                    <div class="chat-options" id="chat2">
+                        <div class="chat-option" onclick="handleChat(this, false, 'chat2', 'p20')">It must have mean that God likes birds and nature.</div>
+                        <div class="chat-option" onclick="handleChat(this, true, 'chat2', 'p20')">It must mean that God's Kingdom starts small but will grow to shelter everyone.</div>
+                    </div>
+                </div>
+                <div class="speaking-hub" id="p20" style="display:none;">
+                    <p>Do you agree with this interpretation? How did Christianity start small?</p>
+                </div>
+            </div>`,
+
+            // 21: THE DILEMMA
+            `<div class="glass-panel">
+                <h2><i class="fa-solid fa-scale-balanced"></i> The Dilemma</h2>
+                <p style="font-size: 1.3rem;">You hear a teaching that goes against everything you previously believed. What do you do?</p>
+                <div class="choice-grid">
+                    <div class="choice-card" onclick="selectCard(this, '.choice-grid'); unlockPrompt('p21')">
+                        <h3 style="color:var(--accent);"><i class="fa-solid fa-door-closed"></i> Reject It</h3>
+                        <p style="font-weight:600; color:#fff;">Assume it's wrong because it doesn't fit my expectations.</p>
+                    </div>
+                    <div class="choice-card" onclick="selectCard(this, '.choice-grid'); unlockPrompt('p21')">
+                        <h3 style="color:var(--accent);"><i class="fa-solid fa-door-open"></i> Be Open-minded</h3>
+                        <p style="font-weight:600; color:#fff;">Ponder it and try to see from a new perspective.</p>
+                    </div>
+                </div>
+                <div class="speaking-hub" id="p21" style="display:none;">
+                    <p>Is it difficult to be open-minded when a truth challenges your lifestyle?</p>
+                </div>
+            </div>`,
+
+            // 22: THE ARENA: PHASE 1
+            `<div>
+                <h2 style="text-align:center; font-size:3.5rem;"><i class="fa-solid fa-microphone-lines"></i> The Speaking Arena</h2>
+                <p style="text-align:center; font-size:1.3rem; margin-bottom: 40px;">Share your personal perspective.</p>
+                <div class="arena-grid">
+                    <div class="card" onclick="flipCard(this, 'p22')" style="width: 300px; height: 400px; margin: 0 auto;">
+                        <div class="card-inner">
+                            <div class="card-front" style="font-size: 3rem;"><i class="fa-solid fa-book-open"></i><br><span style="font-size:1.5rem; font-family:var(--font-body); display:block; margin-top:20px;">Favorite Parable</span></div>
+                            <div class="card-back"><h3>Your Story</h3><p style="color:#000; font-weight:600; font-size: 1.1rem; padding: 20px;">Do you have a favorite parable or story from the Bible? Why does it speak to you?</p></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="speaking-hub" id="p22" style="display:none; text-align: left; max-width: 800px; margin: 40px auto 0 auto;">
+                    <p>Teacher: Allow the student to explain the story in their own words. Help with vocabulary if needed.</p>
+                </div>
+            </div>`,
+
+            // 23: THE ARENA: PHASE 2
+            `<div>
+                <h2 style="text-align:center; font-size:3.5rem;"><i class="fa-solid fa-microphone-lines"></i> The Speaking Arena 2</h2>
+                <div class="arena-grid">
+                    <div class="card" onclick="flipCard(this, 'p23')" style="width: 300px; height: 400px; margin: 0 auto;">
+                        <div class="card-inner">
+                            <div class="card-front" style="font-size: 3rem;"><i class="fa-solid fa-seedling"></i><br><span style="font-size:1.5rem; font-family:var(--font-body); display:block; margin-top:20px;">Modern Parables</span></div>
+                            <div class="card-back"><h3>Application</h3><p style="color:#000; font-weight:600; font-size: 1.1rem; padding: 20px;">If Jesus were teaching today, what modern objects (phones, cars, internet) might he use as parables?</p></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="speaking-hub" id="p23" style="display:none; text-align: left; max-width: 800px; margin: 40px auto 0 auto;">
+                    <p>Get creative! "The Kingdom of Heaven is like Wi-Fi..."</p>
+                </div>
+            </div>`,
+
+            // 24: MEMORY GAME
+            `<div class="glass-panel" style="text-align: center;">
+                <h2><i class="fa-solid fa-brain"></i> Memory Challenge</h2>
+                <p>Memorize the key concepts for 3 seconds.</p>
+                <div class="highlight-zone" id="mem-seq" style="font-size: 1.8rem; font-weight:800; color:var(--accent);">PROVOKE - CONCEAL - EXPECTATION - MERCY</div>
+                <button class="btn btn-accent" id="mem-start" onclick="startMemoryGame('PROVOKE|CONCEAL|EXPECTATION|MERCY')"><i class="fa-solid fa-play"></i> Start Test</button>
+                <div id="mem-test" style="display:none; margin-top:30px;">
+                    <p style="font-size:1.2rem; color:var(--text-main);">Click the words in the exact sequence.</p>
+                    <div style="display: flex; gap: 15px; justify-content:center; margin-top: 20px; flex-wrap:wrap;">
+                        <button class="btn btn-outline" style="border-color:var(--border);" onclick="checkMem(this, 'MERCY', 'PROVOKE|CONCEAL|EXPECTATION|MERCY', 'p24')">MERCY</button>
+                        <button class="btn btn-outline" style="border-color:var(--border);" onclick="checkMem(this, 'PROVOKE', 'PROVOKE|CONCEAL|EXPECTATION|MERCY', 'p24')">PROVOKE</button>
+                        <button class="btn btn-outline" style="border-color:var(--border);" onclick="checkMem(this, 'EXPECTATION', 'PROVOKE|CONCEAL|EXPECTATION|MERCY', 'p24')">EXPECTATION</button>
+                        <button class="btn btn-outline" style="border-color:var(--border);" onclick="checkMem(this, 'CONCEAL', 'PROVOKE|CONCEAL|EXPECTATION|MERCY', 'p24')">CONCEAL</button>
+                    </div>
+                </div>
+                <div class="speaking-hub" id="p24" style="display:none; text-align: left;"><p>Well done. Let's move to the final and most important message.</p></div>
+            </div>`,
+
+            // 25: THE ULTIMATE SURPRISE
+            `<div class="glass-panel" style="text-align:center;">
+                <h2><i class="fa-solid fa-cross"></i> The Ultimate Surprise</h2>
+                <p>What was Jesus buying time for?</p>
+                <div class="highlight-zone" style="font-size: 1.2rem; line-height: 1.8; text-align:left;">
+                    <p>He claimed that God was coming to rule not through <span class="vocab-word" onclick="openVocab('coercion', '')">coercion</span> or violent force, but through self-giving love, as he was going to die for their sins.</p>
+                    <p>But his death wasn't the end. He said his death would be like a tiny seed buried in the ground, but then it would grow and produce a crop with many seeds.</p>
+                </div>
+                <button class="btn btn-accent" onclick="this.style.display='none'; unlockPrompt('p25')">Reflect</button>
+                <div class="speaking-hub" id="p25" style="display:none; text-align:left;">
+                    <p>The cross looked like defeat to the Romans, but it was actually a seed being planted. How does this upside-down logic change how we see failure?</p>
+                </div>
+            </div>`,
+
+            // 26: FACT CHECK
+            `<div>
+                <h2><i class="fa-solid fa-list-check"></i> Fact Check</h2>
+                <p>Based on the reading above, classify the statements.</p>
+                <div class="glass-panel" style="padding: 30px;">
+                    <div class="toggle-row">
+                        <span>1. God's rule comes through military force and coercion.</span>
+                        <div style="display:flex; gap: 10px;">
+                            <button class="toggle-btn" onclick="checkTrueFalse(this, false, 'p26')">True</button>
+                            <button class="toggle-btn" onclick="checkTrueFalse(this, true, 'p26')">False</button>
+                        </div>
+                    </div>
+                    <div class="toggle-row">
+                        <span>2. Jesus compared his death to a seed that is buried to produce more life.</span>
+                        <div style="display:flex; gap: 10px;">
+                            <button class="toggle-btn" onclick="checkTrueFalse(this, true, 'p26')">True</button>
+                            <button class="toggle-btn" onclick="checkTrueFalse(this, false, 'p26')">False</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="speaking-hub" id="p26" style="display:none;">
+                    <p>Correct. Self-giving love is more powerful than coercion.</p>
+                </div>
+            </div>`,
+
+            // 27: RAPID TRANSFORMATION
+            `<div class="glass-panel">
+                <h2><i class="fa-solid fa-forward-fast"></i> Rapid Transformation</h2>
+                <p>Transform this sentence using an <strong>Infinitive of Purpose</strong>.</p>
+                <div class="highlight-zone" style="text-align:center; font-size:1.5rem; padding:40px; border-color: var(--accent);">
+                    "He used parables because he wanted to explain his mission."
+                </div>
+                <br>
+                <button class="btn btn-accent" onclick="this.style.display='none'; unlockPrompt('p27')"><i class="fa-solid fa-eye"></i> Reveal Hub</button>
+                <div class="speaking-hub" id="p27" style="display:none;"><p>"He used parables <b>to explain</b> his mission." - Now transform: "I read the Bible because I want to learn."</p></div>
+            </div>`,
+
+            // 28: ROLEPLAY GENERATOR
+            `<div class="glass-panel" style="text-align:center;">
+                <h2><i class="fa-solid fa-masks-theater"></i> Roleplay Generator</h2>
+                <p>Click the button to generate your character.</p>
+                <div class="highlight-zone" id="role-box" style="font-size:1.5rem; margin:30px 0; font-weight:700; color:var(--accent);">???</div>
+                <button class="btn btn-accent" onclick="this.style.display='none'; generateRole('p28')">Generate Scenario</button>
+                <div class="speaking-hub" id="p28" style="display:none; text-align: left;">
+                    <p>Teacher plays a modern skeptic who thinks parables are just old stories. Student acts as the generated character to explain their true power!</p>
+                </div>
+            </div>`,
+
+            // 29: FINAL PITCH
+            `<div>
+                <h2 style="text-align:center; font-size:3.5rem;"><i class="fa-solid fa-rocket"></i> The Final Pitch</h2>
+                <p style="text-align:center; font-size:1.3rem;">You have 60 seconds. Summarize what you learned about why Jesus taught in parables.</p>
+                <div class="choice-grid" style="max-width: 800px; margin: 40px auto;">
+                    <div class="choice-card" onclick="genericCorrect(this, false)"><h3 style="font-family:var(--font-body);"><i class="fa-solid fa-hand"></i> I need a second.</h3></div>
+                    <div class="choice-card" onclick="genericCorrect(this, true, 'p29')"><h3 style="font-family:var(--font-body);"><i class="fa-solid fa-microphone"></i> I'm ready!</h3></div>
+                </div>
+                <div class="speaking-hub" id="p29" style="display:none;"><p>Go! Try to use words like "provoke", "conceal", and "upside-down values".</p></div>
+            </div>`,
+
+            // 30: END
+            `<div class="glass-panel" style="text-align: center; border: 1px solid var(--correct); background: rgba(29, 185, 84, 0.05); box-shadow: 0 0 100px rgba(29, 185, 84, 0.2);">
+                <i class="fa-solid fa-check-circle" style="font-size: 5rem; color: var(--correct); margin-bottom: 20px;"></i>
+                <h1 style="color: var(--correct); font-size: 4.5rem; text-shadow: none;">Faith Accomplished</h1>
+                <p style="font-size: 1.5rem;">Spiritual and Linguistic Victory.</p>
+                
+                <div style="background: rgba(0,0,0,0.5); padding: 40px; border-radius: 20px; max-width: 600px; margin: 30px auto; text-align: left; border: 1px solid rgba(255,255,255,0.1);">
+                    <span style="color:var(--accent); font-family: var(--font-display); font-weight: 800; font-size: 1.2rem; letter-spacing: 2px; text-transform: uppercase; display: block; margin-bottom: 20px;"><i class="fa-solid fa-database"></i> Session Log</span>
+                    <ul style="list-style: none; color: #fff; line-height: 2.2; font-weight: 600; font-size: 1.2rem;">
+                        <li><i class="fa-solid fa-check" style="color:var(--accent); margin-right:15px;"></i> Mastered Modals of Speculation</li>
+                        <li><i class="fa-solid fa-check" style="color:var(--accent); margin-right:15px;"></i> Mastered Infinitives of Purpose</li>
+                        <li><i class="fa-solid fa-check" style="color:var(--accent); margin-right:15px;"></i> Acquired Sacred Vocabulary</li>
+                        <li><i class="fa-solid fa-check" style="color:var(--accent); margin-right:15px;"></i> Explored Deep Metaphors</li>
+                    </ul>
+                </div>
+                <button class="btn btn-accent" style="padding: 20px 60px; font-size: 1.3rem;" onclick="alert('Session logged. May peace be with you.')"><i class="fa-solid fa-power-off"></i> Close Session</button>
+            </div>`
+        ];
+
+        // --- CORE LOGIC ---
+        let currentStep = 0;
+        const totalSteps = stepsData.length;
+        const mainContainer = document.getElementById('main-container');
+
+        function initializeSteps() {
+            mainContainer.innerHTML = '';
+            stepsData.forEach((htmlContent, index) => {
+                const section = document.createElement('section');
+                section.className = 'step';
+                section.id = `step-${index}`;
+                section.innerHTML = htmlContent;
+                mainContainer.appendChild(section);
+            });
+            updateUI();
+        }
+
+        function updateUI() {
+            document.querySelectorAll('.step').forEach((step, index) => {
+                if(index === currentStep) {
+                    step.classList.add('active');
+                } else {
+                    step.classList.remove('active');
+                }
+            });
+
+            document.getElementById('prevBtn').disabled = currentStep === 0;
+            document.getElementById('nextBtn').style.display = currentStep === totalSteps - 1 ? 'none' : 'block';
+            document.getElementById('step-counter').innerText = `STEP ${currentStep + 1} / ${totalSteps}`;
+            
+            const pb = document.getElementById('progressBar');
+            if (pb) {
+                const progress = ((currentStep) / (totalSteps - 1)) * 100;
+                pb.style.width = `${progress}%`;
+            }
+
+            mainContainer.scrollTo(0, 0);
+        }
+
+        function nextStep() {
+            if (currentStep < totalSteps - 1) { currentStep++; updateUI(); closeVocab(); }
+        }
+
+        function prevStep() {
+            if (currentStep > 0) { currentStep--; updateUI(); closeVocab(); }
+        }
+
+        // --- INTERACTION FUNCTIONS ---
+        function unlockPrompt(id) {
+            const prompt = document.getElementById(id);
+            if(prompt) prompt.style.display = 'block';
+        }
+
+        function selectCard(card, groupSelector) {
+            const parent = card.closest('div').parentElement;
+            parent.querySelectorAll('.choice-card').forEach(el => {
+                el.style.opacity = '0.4';
+                el.style.borderColor = 'transparent';
+            });
+            card.style.opacity = '1';
+            card.style.borderColor = 'var(--accent)';
+        }
+
+        function genericCorrect(btn, isCorrect, promptIdStr) {
+            const parent = btn.parentElement;
+            let attempts = parseInt(parent.dataset.attempts || '0');
+            
+            const options = Array.from(parent.querySelectorAll('div, button, span')).filter(b => b.hasAttribute('onclick') && b.getAttribute('onclick').includes('genericCorrect'));
+            const maxAttempts = Math.min(3, options.length - 1);
+
+            const correctBtn = options.find(b => b.getAttribute('onclick') && b.getAttribute('onclick').includes('true'));
+            let promptIdToUnlock = promptIdStr;
+
+            if(isCorrect) {
+                options.forEach(b => b.style.pointerEvents = 'none');
+                btn.style.backgroundColor = 'var(--correct)';
+                btn.style.color = '#000';
+                btn.style.borderColor = 'var(--correct)';
+                if (promptIdToUnlock) unlockPrompt(promptIdToUnlock);
+            } else {
+                attempts++;
+                parent.dataset.attempts = attempts;
+                
+                btn.style.backgroundColor = 'var(--incorrect)';
+                btn.style.color = '#fff';
+                btn.style.borderColor = 'var(--incorrect)';
+                btn.style.animation = 'shake 0.4s';
+                btn.style.pointerEvents = 'none';
+                
+                if (attempts >= maxAttempts) {
+                    options.forEach(b => b.style.pointerEvents = 'none');
+                    if (correctBtn) {
+                        correctBtn.style.backgroundColor = 'var(--correct)';
+                        correctBtn.style.color = '#000';
+                        correctBtn.style.borderColor = 'var(--correct)';
+                    }
+                    if (promptIdToUnlock) {
+                        setTimeout(() => unlockPrompt(promptIdToUnlock), 500);
+                    }
+                }
+            }
+        }
+
+        function checkTrueFalse(btn, isCorrect, promptId) {
+            const parent = btn.parentElement;
+            let attempts = parseInt(parent.dataset.attempts || '0');
+            const options = Array.from(parent.querySelectorAll('button'));
+            
+            if (isCorrect) {
+                options.forEach(b => b.style.pointerEvents = 'none');
+                btn.style.backgroundColor = 'var(--correct)';
+                btn.style.color = '#000';
+                btn.style.borderColor = 'var(--correct)';
+                unlockPrompt(promptId);
+            } else {
+                attempts++;
+                parent.dataset.attempts = attempts;
+                
+                btn.style.backgroundColor = 'var(--incorrect)';
+                btn.style.color = '#fff';
+                btn.style.borderColor = 'var(--incorrect)';
+                btn.style.animation = 'shake 0.4s';
+                btn.style.pointerEvents = 'none';
+                
+                if (attempts >= 1) {
+                    options.forEach(b => {
+                        b.style.pointerEvents = 'none';
+                        if (b.getAttribute('onclick').includes('true')) {
+                            b.style.backgroundColor = 'var(--correct)';
+                            b.style.color = '#000';
+                            b.style.borderColor = 'var(--correct)';
+                        }
+                    });
+                    setTimeout(() => unlockPrompt(promptId), 500);
+                }
+            }
+        }
+
+        // Builders
+        let buildState = {};
+        function moveWord(chip, dzId, targetArray, promptId) {
+            if(chip.classList.contains('used')) return;
+            
+            const word = chip.innerText;
+            const dz = document.getElementById(dzId);
+            
+            const newChip = document.createElement('div');
+            newChip.className = 'word-chip';
+            newChip.style.background = 'var(--accent)';
+            newChip.style.color = '#000';
+            newChip.innerText = word;
+            
+            if (!chip.id) chip.id = 'chip_' + Math.random().toString(36).substr(2, 9);
+            newChip.dataset.sourceId = chip.id;
+
+            newChip.onclick = function() {
+                if(dz.classList.contains('success')) return;
+                dz.removeChild(this);
+                document.getElementById(this.dataset.sourceId).classList.remove('used');
+                const idx = buildState[dzId].lastIndexOf(this.innerText);
+                if(idx !== -1) buildState[dzId].splice(idx, 1);
+            };
+            
+            dz.appendChild(newChip);
+            chip.classList.add('used');
+
+            if(!buildState[dzId]) buildState[dzId] = [];
+            buildState[dzId].push(word);
+
+            if(buildState[dzId].length === targetArray.length) {
+                if(JSON.stringify(buildState[dzId]) === JSON.stringify(targetArray)) {
+                    dz.classList.add('success');
+                    Array.from(dz.children).forEach(c => {
+                        c.style.background = 'var(--correct)';
+                        c.style.color = '#000';
+                        c.style.cursor = 'default';
+                        c.style.pointerEvents = 'none';
+                    });
+                    unlockPrompt(promptId);
+                } else {
+                    let attempts = parseInt(dz.dataset.attempts || '0') + 1;
+                    dz.dataset.attempts = attempts;
+                    
+                    dz.style.borderColor = 'var(--incorrect)';
+                    dz.style.animation = 'shake 0.4s';
+                    
+                    if (attempts >= 3) {
+                        setTimeout(() => {
+                            dz.innerHTML = ''; dz.style.borderColor = ''; dz.style.animation = ''; dz.classList.add('success');
+                            targetArray.forEach(w => {
+                                const finalChip = document.createElement('div');
+                                finalChip.className = 'word-chip'; finalChip.style.background = 'var(--correct)'; finalChip.style.color = '#000'; finalChip.innerText = w; finalChip.style.pointerEvents = 'none';
+                                dz.appendChild(finalChip);
+                            });
+                            chip.parentElement.querySelectorAll('.word-chip').forEach(c => c.classList.add('used'));
+                            setTimeout(() => unlockPrompt(promptId), 500);
+                        }, 1000);
+                    } else {
+                        setTimeout(() => { 
+                            dz.innerHTML = ''; dz.style.borderColor='rgba(255,255,255,0.2)'; dz.style.animation=''; buildState[dzId]=[]; 
+                            chip.parentElement.querySelectorAll('.word-chip').forEach(c=>c.classList.remove('used')); 
+                        }, 1000);
+                    }
+                }
+            }
+        }
+
+        // Chat
+        function handleChat(btn, isCorrect, containerId, promptId) {
+            const container = document.getElementById(containerId);
+            let attempts = parseInt(container.dataset.attempts || '0');
+            const options = Array.from(container.querySelectorAll('.chat-option'));
+            const maxAttempts = Math.min(3, options.length - 1);
+
+            if(isCorrect) {
+                options.forEach(b => b.style.pointerEvents = 'none');
+                btn.style.backgroundColor = 'var(--correct)';
+                btn.style.color = '#000';
+                setTimeout(() => {
+                    container.innerHTML = `<div class="msg you" style="display:block;">${btn.innerText}</div>`;
+                    unlockPrompt(promptId);
+                }, 800);
+            } else {
+                attempts++;
+                container.dataset.attempts = attempts;
+                
+                btn.style.backgroundColor = 'var(--incorrect)';
+                btn.style.color = '#fff';
+                btn.style.animation = 'shake 0.4s';
+                btn.style.pointerEvents = 'none';
+
+                if (attempts >= maxAttempts) {
+                    const correctBtn = options.find(b => b.getAttribute('onclick').includes('true'));
+                    options.forEach(b => b.style.pointerEvents = 'none');
+                    if (correctBtn) {
+                        correctBtn.style.backgroundColor = 'var(--correct)';
+                        correctBtn.style.color = '#000';
+                        setTimeout(() => {
+                            container.innerHTML = `<div class="msg you" style="display:block;">${correctBtn.innerText}</div>`;
+                            unlockPrompt(promptId);
+                        }, 1000);
+                    }
+                } else {
+                    setTimeout(() => { btn.style.animation = ''; btn.style.backgroundColor = 'rgba(255,255,255,0.05)'; }, 800);
+                }
+            }
+        }
+
+        // Match Game
+        let matchSelected = null;
+        let matchesFound = 0;
+        function handleMatch(card, matchVarName, matchesFoundVarName, targetMatches, promptId) {
+            if(card.style.opacity === '0') return;
+            if(!window[matchVarName]) {
+                window[matchVarName] = card;
+                card.style.borderColor = 'var(--accent)';
+            } else {
+                if(window[matchVarName].dataset.val === card.dataset.val && window[matchVarName] !== card) {
+                    window[matchVarName].style.opacity = '0'; card.style.opacity = '0';
+                    window[matchesFoundVarName]++;
+                    if(window[matchesFoundVarName] === targetMatches) unlockPrompt(promptId);
+                } else {
+                    window[matchVarName].style.borderColor = 'var(--border)';
+                    card.style.animation = 'shake 0.4s';
+                    setTimeout(() => card.style.animation = '', 400);
+                }
+                window[matchVarName] = null;
+            }
+        }
+
+        // Memory Game
+        const memSequence = ['PROVOKE', 'CONCEAL', 'EXPECTATION', 'MERCY'];
+        let memIndex = 0;
+        let memAttempts = 0;
+
+        function startMemoryGame(seqStr) {
+            document.getElementById('mem-seq').style.display = 'none';
+            document.getElementById('mem-start').style.display = 'none';
+            document.getElementById('mem-test').style.display = 'block';
+            memIndex = 0;
+            memAttempts = 0;
+            window.currentMemSequence = seqStr.split('|');
+        }
+
+        function checkMem(btn, word, seqStr, promptId) {
+            const seq = window.currentMemSequence || seqStr.split('|');
+            const parent = btn.parentElement;
+            let attempts = parseInt(parent.dataset.attempts || '0');
+
+            if(word === seq[memIndex]) {
+                btn.style.backgroundColor = 'var(--correct)';
+                btn.style.color = '#000';
+                btn.style.borderColor = 'var(--correct)';
+                btn.style.pointerEvents = 'none';
+                memIndex++;
+                attempts = 0;
+                parent.dataset.attempts = attempts;
+                if(memIndex === seq.length) unlockPrompt(promptId);
+            } else {
+                attempts++;
+                parent.dataset.attempts = attempts;
+                btn.style.backgroundColor = 'var(--incorrect)';
+                btn.style.borderColor = 'var(--incorrect)';
+                btn.style.animation = 'shake 0.4s';
+                
+                setTimeout(()=> {
+                    if(btn.style.backgroundColor !== 'var(--correct)') {
+                        btn.style.backgroundColor = 'transparent';
+                        btn.style.borderColor = 'var(--border)';
+                    }
+                }, 400);
+
+                if (attempts >= 3) {
+                    const correctWord = seq[memIndex];
+                    const correctBtn = Array.from(parent.querySelectorAll('.btn-outline')).find(b => b.innerText.trim() === correctWord);
+                    if (correctBtn) {
+                        correctBtn.style.backgroundColor = 'var(--correct)';
+                        correctBtn.style.color = '#000';
+                        correctBtn.style.borderColor = 'var(--correct)';
+                        correctBtn.style.pointerEvents = 'none';
+                    }
+                    memIndex++;
+                    attempts = 0;
+                    parent.dataset.attempts = attempts;
+                    if(memIndex === seq.length) setTimeout(() => unlockPrompt(promptId), 500);
+                }
+            }
+        }
+
+        // Card Flip
+        function flipCard(card, promptId) {
+            if(!card.classList.contains('flipped')) {
+                card.classList.add('flipped');
+                unlockPrompt(promptId);
+            }
+        }
+
+        // Roles
+        const roles = [
+            "A person who thinks parables are just stories for children.",
+            "A philosopher searching for deep abstract meaning in everything.",
+            "A Roman soldier asking about this 'new kingdom'."
+        ];
+        function generateRole(promptId) {
+            document.getElementById('role-box').innerText = roles[Math.floor(Math.random() * roles.length)];
+            unlockPrompt(promptId);
+        }
+
+        function openVocab(word, promptId) {
+            const data = vocabDict[word.toLowerCase()];
+            if(data) {
+                document.getElementById('asideContent').innerHTML = `
+                    <p class="code-tag" style="margin-bottom: 10px; display: inline-block; font-family: var(--font-code); color: var(--accent); background: rgba(212, 175, 55, 0.1); padding: 4px 10px; border-radius: 6px;">// SACRED_LEXICON</p>
+                    <h2 id="vocab-title" style="font-size: 3rem; margin-bottom: 20px; color:#fff; font-family: var(--font-display); text-transform: uppercase;">${word}</h2>
+                    
+                    <div class="glass-panel" style="padding: 30px; text-align: left; margin-bottom: 25px; border-radius: 16px; border: 1px solid rgba(212, 175, 55, 0.3); background: rgba(0,0,0,0.4); box-shadow: none;">
+                        <span style="color: var(--accent); font-weight: 900; margin-bottom: 10px; font-size: 0.85rem; letter-spacing: 2px; display:block;">DEFINITION</span>
+                        <p id="vocab-def" style="color: #fff; margin-bottom: 25px; font-size: 1.15rem; line-height: 1.6;">${data.def}</p>
+                        
+                        <span style="color: var(--accent); font-weight: 900; margin-bottom: 10px; font-size: 0.85rem; letter-spacing: 2px; display:block;">EXAMPLE</span>
+                        <p id="vocab-ex" style="font-style: italic; color: #fff; font-size: 1.1rem; line-height: 1.6; margin:0;">"${data.ex}"</p>
+                    </div>
+                    
+                    <div style="background: rgba(0,0,0,0.4); border: 1px solid var(--accent); border-radius: 16px; padding: 30px; position: relative;">
+                        <span style="position: absolute; top: -14px; left: 20px; background: var(--accent); color: #000; font-weight: 900; font-size: 0.75rem; letter-spacing: 1px; padding: 5px 12px; border-radius: 4px;">🎙️ SPEAKING HUB</span>
+                        <p style="color: var(--text-dim); font-size: 1.15rem; font-weight: 600; margin:0; line-height: 1.5;">${data.speak}</p>
+                    </div>
+                `;
+            } else {
+                document.getElementById('asideContent').innerHTML = `
+                    <p class="code-tag" style="margin-bottom: 10px; display: inline-block; font-family: var(--font-code); color: var(--accent); background: rgba(212, 175, 55, 0.1); padding: 4px 10px; border-radius: 6px;">// SACRED_LEXICON</p>
+                    <h2 id="vocab-title" style="font-size: 3rem; margin-bottom: 20px; color:#fff; font-family: var(--font-display); text-transform: uppercase;">${word}</h2>
+                    <div class="glass-panel" style="padding: 30px; text-align: left; margin-bottom: 25px; border-radius: 16px; border: 1px solid rgba(212, 175, 55, 0.3); background: rgba(0,0,0,0.4); box-shadow: none;">
+                        <p style="color: #fff; margin-bottom: 25px; font-size: 1.15rem; line-height: 1.6;">Definition coming soon.</p>
+                    </div>
+                `;
+            }
+            document.getElementById('vocabPanel').classList.add('open');
+            if (promptId) unlockPrompt(promptId);
+        }
+        
+        function closeVocab() { document.getElementById('vocabPanel').classList.remove('open'); }
+        function toggleWhiteboard() { document.getElementById('whiteboardPanel').classList.toggle('open'); }
+        function toggleFullscreen() { 
+            try {
+                if (!document.fullscreenElement) { document.documentElement.requestFullscreen().catch(()=>{}); } 
+                else { document.exitFullscreen(); }
+            } catch (err) {}
+        }
+
+        function analyzeVerse(element, wordKey) {
+            document.querySelectorAll('.verse-word').forEach(w => w.classList.remove('active'));
+            element.classList.add('active');
+
+            const data = verseDict[wordKey];
+            const panel = document.getElementById('versePanel');
+            
+            panel.innerHTML = `
+                <div style="font-size: 3.5rem; color: var(--accent); filter: drop-shadow(0 0 10px rgba(212, 175, 55, 0.5)); width: 80px; text-align: center;"><i class="fa-solid ${data.icon}"></i></div>
+                <div style="text-align:left;">
+                    <h3 style="font-family: var(--font-display); color: #fff; font-size: 2rem; margin-bottom: 5px; line-height: 1;">${data.title}</h3>
+                    <span style="font-family: var(--font-code); color: var(--accent); font-size: 0.9rem; letter-spacing: 2px; text-transform: uppercase; margin-bottom: 10px; display: block;">${data.synonym}</span>
+                    <p style="color: var(--text-dim); font-size: 1.1rem; margin: 0; font-family: var(--font-body); font-weight: 600;">${data.desc}</p>
+                </div>
+            `;
+            panel.style.display = 'flex';
+            panel.style.alignItems = 'center';
+            panel.style.gap = '25px';
+            unlockPrompt('p4');
+        }
+
+        // Start
+        window.onload = initializeSteps;
+    </script>
+</body>
+</html>
